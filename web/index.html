@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de repetição com espera e jitter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração no navegador</span>
+    <h1>Repetir sem derrubar o serviço de novo</h1>
+    <p class="sub">Quando uma integração falha, tentar de novo na hora só piora. Este laboratório mostra a espera dobrando a cada tentativa, o teto que limita a espera, o prazo pedido pelo servidor e o jitter que espalha cem clientes para eles não voltarem todos no mesmo segundo.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="form-grade">
+      <label>Espera base (ms)
+        <input id="base" type="number" min="50" step="50" value="200">
+      </label>
+      <label>Teto da espera (ms)
+        <input id="teto" type="number" min="200" step="100" value="5000">
+      </label>
+      <label>Tipo de jitter
+        <select id="jitter">
+          <option value="total" selected>Total: sorteia dentro da janela inteira</option>
+          <option value="igual">Igual: metade fixa, metade sorteada</option>
+          <option value="nenhum">Nenhum: espera exata, todos juntos</option>
+        </select>
+      </label>
+      <label>O serviço volta na tentativa
+        <select id="volta">
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="0">Nunca (esgota as tentativas)</option>
+        </select>
+      </label>
+    </div>
+    <div class="acoes">
+      <button class="primario" id="simular" type="button">Simular chamada com repetição</button>
+      <button class="secundario" id="rajada" type="button">Simular 100 clientes juntos</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="barras" id="barras"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Erro permanente não se repete</h2>
+      <p>Resposta 422 ou 404 não muda tentando de novo. Repetição é para 408, 429, erro 5xx e falha de rede.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Espera dobra, com teto</h2>
+      <p>200, 400, 800, 1600 milissegundos. O teto impede a espera de crescer sem limite e travar quem chamou.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Jitter espalha a volta</h2>
+      <p>Sem sorteio, cem clientes que falharam juntos voltam juntos. Com jitter total, a volta se distribui pela janela.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes no <a href="https://github.com/LowM1nt/retry-backoff-lab">repositório no GitHub</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
