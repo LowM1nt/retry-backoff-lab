@@ -1,0 +1,1 @@
+{"description":"Laboratório de repetição com espera exponencial e jitter: erro que merece nova tentativa, teto, Retry-After e rajada de clientes.","name":"retry-backoff-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
